@@ -47,6 +47,17 @@
             color: var(--bg-rice);
             flex-grow: 1;
         }
+
+        @media (max-width: 640px) {
+            header.header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .rose-logo {
+                width: 65px;
+            }
+        }
+
         :root {
             --primary-color: #2c3e50;
             --accent-color: #c0392b;
@@ -127,10 +138,6 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
-        }
-
-        @media (max-width: 600px) {
-            .grid-2 { grid-template-columns: 1fr; }
         }
 
         .results-box {
