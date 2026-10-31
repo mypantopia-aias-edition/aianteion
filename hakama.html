@@ -5,6 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Your Dream Hakama - Calculator & Form</title>
     <style>
+        header.header-container {
+            max-width: 800px;
+            border-radius: 15px;
+            margin-left: 0px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 20px;
+            text-align: left;
+            margin-bottom: 35px;
+            border-bottom: 1px solid var(--border-color);
+            padding-left: 30px;
+            padding-bottom: 20px;
+            background-color: var(--primary-indigo);
+        }
+
+        .logo-wrapper {
+            margin-top: 25px;
+            margin-right: 50px;
+            flex-shrink: 0;
+        }
+
+        .rose-logo {
+            width: 55px;
+            height: auto;
+            border-radius: 12px;
+            object-fit: contain;
+            border: 1px solid var(--border-color);
+            padding: 4px;
+            background-color: var(--bg-rice);
+            box-shadow: 0 2px 2px rgba(117, 5, 5, 0.04);
+        }
+
+        .header-text {
+            color: var(--bg-rice);
+            flex-grow: 1;
+        }
         :root {
             --primary-color: #2c3e50;
             --accent-color: #c0392b;
@@ -157,8 +194,23 @@
 <body>
 
 <div class="container">
-    <h1>Erschaffe Dein Traumhakama</h1>
-    <p class="subtitle">Create your Dream Hakama — GO TRAIN AND BLOSSOM<br><small>Design by Pari Karli | Powered by Pantopia</small></p>
+    <!-- <h1>Erschaffe Dein Traumhakama</h1>
+    <p class="subtitle">Create your Dream Hakama — GO TRAIN AND BLOSSOM<br><small>Design by Pari Karli | Powered by Pantopia</small></p> -->
+    <header class="header-container">
+        <!--<div class="lang-switcher">
+                <button type="button" onclick="setLanguage('el')" id="btn-el" class="lang-btn active">EL</button>
+                <button type="button" onclick="setLanguage('en')" id="btn-en" class="lang-btn">EN</button>
+                <button type="button" onclick="setLanguage('de')" id="btn-de" class="lang-btn">DE</button>
+            </div>  -->
+            <div class="header-text">
+                <h1 data-i18n="title">Dream up Your Hakama</h1>
+                <p class="subtitle" data-i18n="subtitle">Go Train & Blossom</p>
+                <p class="credits" data-i18n="credits">バラ (bara) design by Pari Karli | empowered by Pantopia</p>
+            </div>
+            <div class="logo-wrapper">
+                <img src="bara.png" alt="Rose Kanji Stamp" class="rose-logo">
+            </div>    
+        </header>
 
     <form id="hakamaForm">
         <!-- Στοιχεία Επικοινωνίας -->
