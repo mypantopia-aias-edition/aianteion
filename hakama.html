@@ -163,7 +163,7 @@
     <form id="hakamaForm">
         <!-- Στοιχεία Επικοινωνίας -->
         <fieldset>
-            <legend>1. Στοιχεία Μαθητή / Παραγγελίας</legend>
+            <legend>1. Δεδομένα / Data</legend>
             <div class="grid-2">
                 <div class="form-group">
                     <label for="firstName">Όνομα / First Name *</label>
@@ -186,18 +186,18 @@
             </div>
             <div class="grid-2">
                 <div class="form-group">
-                    <label for="color">Χρώμα Hakama *</label>
+                    <label for="color">Hakama Χρώμα / Colour *</label>
                     <select id="color">
-                        <option value="Navy Blue">Σκούρο Μπλε / Dunkelblau</option>
-                        <option value="Black">Μαύρο / Schwarz</option>
-                        <option value="White">Λευκό / Weiß</option>
+                        <option value="Navy Blue">Σκούρο Μπλε / Marine Blue</option>
+                        <option value="Black">Μαύρο / Black</option>
+                        <option value="White">Μπλε / Blue</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="model">Μοντέλο / Δέσιμο</label>
+                    <label for="model">Μοντέλο Δέσιμο / </label>
                     <select id="model">
-                        <option value="Hips">Γοφοί (Hips / Hüfte) - Συνήθως Άνδρες</option>
-                        <option value="Waist">Μέση (Waist / Taille) - Συνήθως Γυναίκες</option>
+                        <option value="Hips">Γοφοί / Hips (συνήθως ανδρικό / usualy for men)</option>
+                        <option value="Waist">Μέση / Waist (συνήθως γυναικείο / usualy for women)</option>
                     </select>
                 </div>
             </div>
@@ -208,18 +208,18 @@
             <legend>2. Βασικές Μετρήσεις (σε cm)</legend>
             <div class="grid-2">
                 <div class="form-group">
-                    <label for="hipsCircumference">Περιφέρεια Γοφών/Μέσης (Hips) [cm] *</label>
+                    <label for="hipsCircumference">Περιφέρεια Γοφών/Μέσης / Circumference Hips / Waist [cm] *</label>
                     <input type="number" id="hipsCircumference" placeholder="π.χ. 104" required oninput="calculatePattern()">
                     <small style="color:#777">Εκεί που δένεται το Obi πάνω στο οποίο μπαίνει το χακάμα.</small>
                 </div>
                 <div class="form-group">
-                    <label for="lengthC">Μήκος (Length C) [cm] *</label>
+                    <label for="lengthC">Μήκος / Length (C) [cm] *</label>
                     <input type="number" id="lengthC" placeholder="π.χ. 95" required oninput="calculatePattern()">
                     <small style="color:#777">Από το Obi μέχρι κάτω από τον αστράγαλο.</small>
                 </div>
             </div>
 
-            <button type="button" class="toggle-btn" onclick="toggleAdvanced()">+ Εμφάνιση προηγμένων παραμέτρων (Για όσους γνωρίζουν)</button>
+            <button type="button" class="toggle-btn" onclick="toggleAdvanced()">+ Εμφάνιση προηγμένων παραμέτρων / advanced (Για όσους γνωρίζουν)</button>
 
             <!-- Προηγμένες Παράμετροι -->
             <div id="advancedSection" style="display: none; margin-top: 15px;">
