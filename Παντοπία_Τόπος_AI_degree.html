@@ -232,9 +232,22 @@
       color: var(--on-surface);
     }
 
+    .brand-domain a:link,
+    .brand-domain a:visited,
+    .brand-author a:link,
+    .brand-author a:visited {
+      color: #1b4332;
+      text-decoration: none;
+    }
+
+    .brand-domain a:hover,
+    .brand-author a:hover {
+      text-decoration: underline;
+    }
+
     .brand-author {
       font-size: var(--label-size);
-      color: var(--on-surface-variant);
+  //    color: var(--on-surface-variant);
     }
 
     .site-nav {
@@ -738,8 +751,8 @@
     <header class="site-header">
       <div class="top-bar">
         <div class="brand-mark">
-          <span class="brand-domain">WWW.MYPANTOPIA.NET</span>
-          <span class="brand-author">· Προσωπική σελίδα Αθανάσιου Τριανταφύλλου</span>
+          <span class="brand-domain"><a href="https://www.mypantopia.net">WWW.MYPANTOPIA.NET</a></span>
+          <span class="brand-author">· <a href="https://www.mypantopia.net/about">Αθανάσιος Τριανταφύλλου</a></span>
         </div>
         <nav class="site-nav" aria-label="Κύρια πλοήγηση ενοτήτων">
           <a class="nav-link" href="#etymology">Ετυμολογία</a>
