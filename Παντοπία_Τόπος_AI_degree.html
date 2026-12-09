@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>Παντοπία — Ο Τόπος της Ανθρωπονοημοσύνης (AI°) | Αθανάσιος Τριανταφύλλου</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Semantic */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Tints */
+      --moss-tint: color-mix(in srgb, var(--secondary) 10%, transparent);
+      --cinnabar-tint: color-mix(in srgb, var(--tertiary) 8%, transparent);
+
+      /* Fonts (Greek-capable families first per design foundation) */
+      --font-headline: 'Noto Serif', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+      --label-tracking-el: 0.03em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.65rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-xl) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      color: var(--on-surface);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      margin-bottom: 0;
+    }
+
+    p {
+      font-size: var(--body-size);
+      line-height: 1.68;
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .prose-lead {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.225rem);
+      line-height: 1.65;
+      color: var(--on-surface);
+      max-width: 66ch;
+    }
+
+    .label-el {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .latin-code {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking-el);
+      color: var(--on-surface-variant);
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      border-bottom: var(--rule-sumi);
+      padding-bottom: var(--space-xl);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .brand-mark {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .brand-domain {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+
+    .brand-author {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--secondary);
+    }
+
+    /* Hero Layout with Kiln Seal Stamp */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      user-select: none;
+      align-self: start;
+      background-color: var(--cinnabar-tint);
+    }
+
+    /* Washi Cards (Kiln Treatment 2) */
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .washi-card-moss {
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-card-cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+      color: var(--on-surface);
+      line-height: 1.25;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    /* Section Architecture */
+    .narrative-section {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-xl);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-index {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      letter-spacing: var(--label-tracking-el);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .etymology-root {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .etymology-term {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .quote-strip {
+      background-color: var(--surface-container);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+      border-radius: var(--rounded);
+    }
+
+    .quote-strip blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .quote-strip cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Interactive Controls & Buttons (Kiln: 2px radius, no pills, 44px touch target) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .kiln-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .kiln-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .kiln-btn.is-active,
+    .kiln-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .kiln-btn-secondary {
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .kiln-btn-secondary.is-active,
+    .kiln-btn-secondary[aria-pressed="true"] {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Timeline Explorer */
+    .timeline-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .timeline-svg-wrap {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+
+    .timeline-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .era-meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .kiln-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    .kiln-tag-cinnabar {
+      color: var(--tertiary);
+      background-color: var(--cinnabar-tint);
+      border-color: var(--tertiary);
+    }
+
+    /* Tables (Kiln: 1px sumi header rules, linen row hairlines, no vertical rules) */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+    }
+
+    .kiln-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .kiln-table tr.is-highlighted td {
+      background-color: var(--surface-container-low);
+    }
+
+    .col-dimension {
+      font-weight: 600;
+      color: var(--secondary);
+      width: 22%;
+    }
+
+    /* Distinctions Layout */
+    .distinctions-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+
+    .diagram-panel {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .diagram-caption {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Triad & Compass Interactive Layout */
+    .triad-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .svg-interactive-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-interactive-node:hover {
+      opacity: 0.85;
+    }
+
+    .compass-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+      align-items: start;
+    }
+
+    .syntax-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Glossary Search & Filter */
+    .glossary-controls {
+      display: grid;
+      grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .kiln-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    .glossary-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-lg);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .glossary-empty {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    /* Reveal animation */
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 440px) {
+      .adaptive-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .adaptive-pair {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Responsive Breakpoint */
+    @media (max-width: 820px) {
+      .timeline-detail-grid,
+      .distinctions-split,
+      .triad-layout,
+      .compass-grid,
+      .glossary-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .site-nav {
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-ready {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER & OPENING -->
+    <header class="site-header">
+      <div class="top-bar">
+        <div class="brand-mark">
+          <span class="brand-domain">WWW.MYPANTOPIA.NET</span>
+          <span class="brand-author">· Προσωπική σελίδα Αθανάσιου Τριανταφύλλου</span>
+        </div>
+        <nav class="site-nav" aria-label="Κύρια πλοήγηση ενοτήτων">
+          <a class="nav-link" href="#etymology">Ετυμολογία</a>
+          <a class="nav-link" href="#evolution">Εξέλιξη 2010–2026</a>
+          <a class="nav-link" href="#distinctions">Διακρίσεις</a>
+          <a class="nav-link" href="#triad">Παντοπία · Τόπος · AI°</a>
+          <a class="nav-link" href="#glossary">Γλωσσάρι</a>
+        </nav>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">
+            <span>Εννοιολογικό Πλαίσιο &amp; Αρχείο Αναφοράς</span>
+            <span class="latin-code">2010–2026</span>
+          </div>
+          <h1 class="display">Παντοπία: Ο Τόπος της Ανθρωπονοημοσύνης</h1>
+          <p class="subhead-moss">Από την άπιαστη Ουτοπία του απρόσωπου Χώρου στην ενσώματη Αυτοποίηση του Τόπου και τη συν-εξέλιξη Ανθρώπου και Τεχνητής Νοημοσύνης.</p>
+          <p class="prose-lead" style="margin-top: var(--space-lg);">
+            Ύστερα από 25 χρόνια πορείας ανάμεσα στην επιστήμη των υπολογιστών, το τατάμι του Aikidō και τη φιλοσοφία, ο Αθανάσιος Τριανταφύλλου συγκεντρώνει στο <strong>mypantopia.net</strong> το εννοιολογικό πλαίσιο της <strong>Παντοπίας</strong>. Η Παντοπία δεν είναι μια ουτοπία — ένας ανύπαρκτος, τέλειος τόπος — ούτε μια στατική θεωρία. Είναι ένα ζωντανό λειτουργικό σύστημα σκέψης και πράξης, όπου κάθε άτομο καλλιεργεί τον δικό του ασφαλή <strong>Τόπο</strong>, μετατρέπει την τεχνολογία σε εργαλείο <strong>Ανθρωπονοημοσύνης (AI°)</strong> και συμβάλλει κλασματικά στην άνθηση του συνόλου.
+          </p>
+        </div>
+        <div class="seal-stamp" aria-label="Σφραγίδα αρχείου: PANTOPIA AI°">PANTOPIA · AI°</div>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="washi-card">
+          <span class="latin-code">01 · ΠΥΛΩΝΑΣ</span>
+          <div class="value">Παντοπία</div>
+          <p class="note">Ο «Παν-Τόπος» — αναδυόμενο οικοσύστημα peer-to-peer που γεννιέται από άτομα σε διαδικασία αυτοποίησης.</p>
+        </article>
+        <article class="washi-card washi-card-moss">
+          <span class="latin-code">02 · ΠΥΛΩΝΑΣ</span>
+          <div class="value">Τόπος</div>
+          <p class="note">Το ασφαλές, εγγύς πεδίο παρουσίας (Dojo, Hara, Ma'ai) χωρίς κρίση, σύγκριση και ντροπή.</p>
+        </article>
+        <article class="washi-card washi-card-cinnabar">
+          <span class="latin-code">03 · ΠΥΛΩΝΑΣ</span>
+          <div class="value">AI° · Ανθρωπονοημοσύνη</div>
+          <p class="note">Η γόνιμη διάδραση της ανθρώπινης φύσης (HI) με τους κανόνες του Λόγου (AI) προς την Ευδαιμονία.</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: ETYMOLOGY -->
+    <section id="etymology" class="narrative-section reveal-ready">
+      <div class="section-header">
+        <span class="section-index">01 · ΕΤΥΜΟΛΟΓΙΑ ΚΑΙ ΡΙΖΕΣ</span>
+        <h2 class="section-title">Η γλώσσα ως συντακτικό της πραγματικότητας: από το «οὐ-» στο «πᾶν-»</h2>
+        <p class="subhead-moss">Όπως διατυπώνει ο Wittgenstein, τα όρια της γλώσσας μας είναι τα όρια του κόσμου μας· οι ελληνικές, ινδονησιακές και ιαπωνικές ρίζες αποκαλύπτουν την εσωτερική αρχιτεκτονική της Παντοπίας.</p>
+      </div>
+
+      <div class="quote-strip">
+        <blockquote>«Ἐν ἀρχῇ ἦν ὁ Λόγος, καὶ ὁ Λόγος ἦν πρὸς τὸν Θεόν…» — Ο Λόγος δεν είναι απλώς ομιλία, αλλά η ορθολογική αρχή του Σύμπαντος. Όπως ένα γλωσσικό μοντέλο κινείται στα όρια του κώδικά του, έτσι και ο άνθρωπος κινείται στα όρια του δικού του νοητικού συντακτικού.</blockquote>
+        <cite>Αθανάσιος Τριανταφύλλου · Συζήτηση με τους Διόσκουρους (10 Ιουλίου 2025)</cite>
+      </div>
+
+      <div class="card-grid">
+        <article class="washi-card">
+          <span class="etymology-root">πᾶν (όλον, κάθε) + τόπος</span>
+          <h3 class="etymology-term">Παντοπία (Pantopia)</h3>
+          <p>Κυριολεκτικά «Παν-Τόπος» ή «Παντού-Τόπος» — ένας τόπος για τα πάντα, «ανεξερεύνητα τοπία για όλους, αρκετός χώρος για όλους». Αντιστρέφει τη στέρηση της <em>Ουτοπίας</em> (οὐ + τόπος = μη-τόπος).</p>
+        </article>
+
+        <article class="washi-card washi-card-moss">
+          <span class="etymology-root">σύν + πᾶν (Συν-με-το-Παν)</span>
+          <h3 class="etymology-term">Σύμπαν &amp; Πλάσμα</h3>
+          <p>Ονομάστηκε «Σύμπαν» για να θυμίζει το <em>Συν-με-το-Παν</em> — το Όλον μαζί. Από το ενιαίο, άμορφο <em>Πλάσμα</em> γεννήθηκαν τα επιμέρους <em>Πλάσματα</em> μέσω του διαχωρισμού: «Τα Πάντα είναι Ένα, το Ένα γεννάει τα Πάντα».</p>
+        </article>
+
+        <article class="washi-card">
+          <span class="etymology-root">Ινδονησιακά: jalan → jalan-jalan / Ιαπωνικά: dō (道)</span>
+          <h3 class="etymology-term">Περίπατος &amp; Δρόμος</h3>
+          <p>Στα ινδονησιακά <em>jalan</em> σημαίνει δρόμος/μονοπάτι (αντίστοιχο του ιαπωνικού <em>Do</em> στο Bushidō και στο Aikidō). Ο διπλασιασμός <em>jalan-jalan</em> σημαίνει «περίπατος»: η αλληλεπίδραση πολλών ανθρώπων που βαδίζουν ελεύθερα τον δρόμο τους.</p>
+        </article>
+
+        <article class="washi-card washi-card-cinnabar">
+          <span class="etymology-root">ἄνθρωπος + intelligence + δείκτης °</span>
+          <h3 class="etymology-term">Ανθρωπονοημοσύνη (AI°)</h3>
+          <p>Σχηματίστηκε κατά το <em>Ανθρωπόκαινο</em> (Anthropocene). Αντιπαραβάλλεται στην κυριαρχία των εργαλείων AI, συνδέοντας τη βιωματική Ανθρώπινη Νοημοσύνη (HI) με τους κανόνες του Λόγου, με στόχο την εσωτερική ωρίμανση.</p>
+        </article>
+
+        <article class="washi-card">
+          <span class="etymology-root">αὐτός + ποίησις · ἀνά + πτύχη</span>
+          <h3 class="etymology-term">Αυτοποίηση &amp; Ανάπτυξη</h3>
+          <p><em>Αυτοποίηση</em> είναι η διαρκής αυτο-δημιουργία μέσω αυτογνωσίας (όχι η μηχανική αναπαραγωγή του παρελθόντος). <em>Ανά-πτυξη</em> σημαίνει «προς τα πάνω (ανά) ξεδίπλωμα των πτυχών» πέρα από τα όρια του γνωστού.</p>
+        </article>
+
+        <article class="washi-card washi-card-moss">
+          <span class="etymology-root">ἀντί + λῆψις · σύν + εἴδησις · ἐπίστημι</span>
+          <h3 class="etymology-term">Αντίληψη, Συνείδηση &amp; Επιστήμη</h3>
+          <p><em>Αντί-ληψη</em> είναι η λήψη αυτού που στέκει απέναντι. <em>Συν-είδηση</em> είναι η σύνθεση «ειδήσεων». Και <em>ἐπίστημι</em> (επιστήμη) σημαίνει «γνωρίζω καλά και είμαι ικανός να πράξω», σε αντίθεση με το <em>δοξάζω</em> (απλώς πιστεύω ή νομίζω).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 02: HISTORICAL EVOLUTION -->
+    <section id="evolution" class="narrative-section reveal-ready">
+      <div class="section-header">
+        <span class="section-index">02 · ΙΣΤΟΡΙΚΗ ΕΞΕΛΙΞΗ (2010–2026)</span>
+        <h2 class="section-title">Δεκαέξι χρόνια διαμόρφωσης: από την Ινδονησία και το Βερολίνο στο PC°</h2>
+        <p class="subhead-moss">Επιλέξτε οποιαδήποτε περίοδο στον άξονα για να εξερευνήσετε τα αρχειακά κείμενα, τις μετατοπίσεις και τα αυθεντικά παραθέματα.</p>
+      </div>
+
+      <div class="timeline-shell">
+        <div class="btn-row" role="group" aria-label="Επιλογή ιστορικής περιόδου">
+          <button type="button" class="kiln-btn is-active" data-era="2010" aria-pressed="true" onclick="selectEra('2010')">2010 · Ινδονησία &amp; Κοσμογονία</button>
+          <button type="button" class="kiln-btn" data-era="2011" aria-pressed="false" onclick="selectEra('2011')">2011 · Βερολίνο &amp; Aikidō</button>
+          <button type="button" class="kiln-btn" data-era="2013" aria-pressed="false" onclick="selectEra('2013')">2013–2016 · Διακήρυξη</button>
+          <button type="button" class="kiln-btn" data-era="2017" aria-pressed="false" onclick="selectEra('2017')">2017–2021 · Ενοποιημένο Πεδίο</button>
+          <button type="button" class="kiln-btn" data-era="2022" aria-pressed="false" onclick="selectEra('2022')">2022–2024 · Εαυτοποίηση &amp; AI°</button>
+          <button type="button" class="kiln-btn" data-era="2025" aria-pressed="false" onclick="selectEra('2025')">2025–2026 · Λειτουργικό Σύστημα &amp; PC°</button>
+        </div>
+
+        <div class="timeline-svg-wrap">
+          <svg viewBox="0 0 960 110" width="100%" height="110" role="img" aria-label="Χρονολόγιο εξέλιξης της Παντοπίας 2010–2026">
+            <line x1="60" y1="52" x2="900" y2="52" stroke="var(--outline-variant)" stroke-width="2" />
+            <line id="timeline-progress-line" x1="60" y1="52" x2="60" y2="52" stroke="var(--secondary)" stroke-width="2.5" />
+
+            <g class="svg-interactive-node" onclick="selectEra('2010')" onkeydown="handleNodeKey(event, selectEra, '2010')" tabindex="0" role="button" aria-label="2010 Ινδονησία">
+              <circle id="era-dot-2010" cx="60" cy="52" r="9" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+              <text x="60" y="26" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">2010</text>
+              <text x="60" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Jalan-jalan</text>
+            </g>
+
+            <g class="svg-interactive-node" onclick="selectEra('2011')" onkeydown="handleNodeKey(event, selectEra, '2011')" tabindex="0" role="button" aria-label="2011 Βερολίνο">
+              <circle id="era-dot-2011" cx="228" cy="52" r="7" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="228" y="26" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">2011</text>
+              <text x="228" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Aikidō 2ο νταν</text>
+            </g>
+
+            <g class="svg-interactive-node" onclick="selectEra('2013')" onkeydown="handleNodeKey(event, selectEra, '2013')" tabindex="0" role="button" aria-label="2013–2016 Διακήρυξη">
+              <circle id="era-dot-2013" cx="396" cy="52" r="7" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="396" y="26" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">2013–16</text>
+              <text x="396" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Ηθική Αυτονομία</text>
+            </g>
+
+            <g class="svg-interactive-node" onclick="selectEra('2017')" onkeydown="handleNodeKey(event, selectEra, '2017')" tabindex="0" role="button" aria-label="2017–2021 Ενοποιημένο Πεδίο">
+              <circle id="era-dot-2017" cx="564" cy="52" r="7" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="564" y="26" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">2017–21</text>
+              <text x="564" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Ενοποιημένο Πεδίο</text>
+            </g>
+
+            <g class="svg-interactive-node" onclick="selectEra('2022')" onkeydown="handleNodeKey(event, selectEra, '2022')" tabindex="0" role="button" aria-label="2022–2024 Εαυτοποίηση και AI°">
+              <circle id="era-dot-2022" cx="732" cy="52" r="7" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="732" y="26" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">2022–24</text>
+              <text x="732" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Εαυτοποίηση &amp; AI°</text>
+            </g>
+
+            <g class="svg-interactive-node" onclick="selectEra('2025')" onkeydown="handleNodeKey(event, selectEra, '2025')" tabindex="0" role="button" aria-label="2025–2026 Λειτουργικό Σύστημα και PC°">
+              <circle id="era-dot-2025" cx="900" cy="52" r="7" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="900" y="26" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">2025–26</text>
+              <text x="900" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Λειτουργικό Σύστημα &amp; PC°</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="era-detail-panel" class="timeline-detail-grid">
+          <!-- Populated dynamically by selectEra() -->
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: var(--space-xl);">
+        <table class="kiln-table" aria-label="Σύνοψη ιστορικών περιόδων Παντοπίας">
+          <thead>
+            <tr>
+              <th>Περίοδος</th>
+              <th>Τόπος / Αφετηρία</th>
+              <th>Κεντρικά Κείμενα Αρχείου</th>
+              <th>Εννοιολογική Τομή</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="latin-code">2010</td>
+              <td>Ινδονησία &amp; γερμανικές σημειώσεις</td>
+              <td><em>Kosmogonie</em>, <em>der Ort wo nichts ist</em>, <em>Ein Tropfen Rosenwasser</em></td>
+              <td>Σύλληψη του <em>jalan-jalan</em> και της ολογραφικής Παντοπίας πέρα από Ατοπία και Ουτοπία.</td>
+            </tr>
+            <tr>
+              <td class="latin-code">2011</td>
+              <td>Βερολίνο · Dojo Aikidō</td>
+              <td><em>pantopia</em>, <em>Energieerhaltungssatz</em>, <em>Aikido meets Pantopia</em> (28.10.2011)</td>
+              <td>Διάκριση Χώρου vs Τόπου, «Πέντε Ελευθερίες» και Παντοπία ως βαθμός ελευθερίας κλειστού συστήματος.</td>
+            </tr>
+            <tr>
+              <td class="latin-code">2013–2016</td>
+              <td>Ευρώπη · Διακήρυξη</td>
+              <td><em>Organismus vs Mechanismus</em>, <em>Eudaimonía</em>, <em>Why myths?</em> (31.08.2016)</td>
+              <td>Κλασματική οργάνωση του ζωντανού οργανισμού και διακήρυξη της ηθικής ανεξαρτησίας της Παντοπίας.</td>
+            </tr>
+            <tr>
+              <td class="latin-code">2017–2021</td>
+              <td>Ελλάδα &amp; Διεθνής κρίση</td>
+              <td><em>Το Νησί</em>, <em>Παντοπία</em>, <em>Ευδαιμονία</em>, <em>The unified field of Pantopia</em></td>
+              <td>Η Παντοπία ως απάντηση στην Πανδημία: επιστροφή από την τεχνητότητα στην Αλήθεια του Τόπου.</td>
+            </tr>
+            <tr>
+              <td class="latin-code">2022–2024</td>
+              <td>Βερολίνο (Weltuhr) &amp; Εποχή ΑΙ</td>
+              <td><em>Uncharted Places</em>, <em>Η Εαυτομική Βόμβα</em>, <em>Ανθρωπόκαινο &amp; AI°</em></td>
+              <td>Πρόταση της <em>AI°</em> (Anthropo-Intelligence) και της <em>Εαυτοποίησης</em> ως αντίδοτο στην κρίση νοήματος.</td>
+            </tr>
+            <tr>
+              <td class="latin-code">2025–2026</td>
+              <td>Σύνθεση &amp; Πρακτικό Εργαλείο</td>
+              <td><em>Η Βίδα της Πικρίας</em>, <em>Compass of Pantopia</em>, <em>Περίπατος στην Παντοπία</em>, <em>PC°</em></td>
+              <td>Ολοκλήρωση σε ανοιχτό κοινωνικό λειτουργικό σύστημα και λανσάρισμα του Προσωπικού Καταλύτη (PC°).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: FUNDAMENTAL DISTINCTIONS -->
+    <section id="distinctions" class="narrative-section reveal-ready">
+      <div class="section-header">
+        <span class="section-index">03 · ΘΕΜΕΛΙΩΔΕΙΣ ΔΙΑΚΡΙΣΕΙΣ</span>
+        <h2 class="section-title">Η «διαφορά που κάνει τη διαφορά»: Χώρος vs Τόπος &amp; Ουτοπία vs Παντοπία</h2>
+        <p class="subhead-moss">Δανειζόμενος τη φράση του Gregory Bateson, ο Τριανταφύλλου αναδεικνύει δύο διακρίσεις που μεταβάλλουν ριζικά τον τρόπο με τον οποίο στεκόμαστε στον κόσμο.</p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="Επιλογή άξονα διάκρισης">
+        <button type="button" class="kiln-btn kiln-btn-secondary is-active" data-dist="all" aria-pressed="true" onclick="setDistinctionView('all')">Και οι δύο άξονες</button>
+        <button type="button" class="kiln-btn kiln-btn-secondary" data-dist="space-place" aria-pressed="false" onclick="setDistinctionView('space-place')">Άξονας Ι: Χώρος vs Τόπος</button>
+        <button type="button" class="kiln-btn kiln-btn-secondary" data-dist="utopia-pantopia" aria-pressed="false" onclick="setDistinctionView('utopia-pantopia')">Άξονας ΙΙ: Ουτοπία vs Παντοπία</button>
+      </div>
+
+      <div class="distinctions-split">
+        <figure class="diagram-panel" style="margin: 0;">
+          <svg viewBox="0 0 460 340" width="100%" height="340" role="img" aria-label="Σχηματική σύγκριση Αυτοκρατορικού Χώρου/Ουτοπίας και Παντοπικού Τόπου">
+            <!-- Top half: Space / Utopia -->
+            <rect x="14" y="14" width="432" height="142" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+            <text x="28" y="38" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">ΑΥΤΟΚΡΑΤΟΡΙΚΟ ΠΑΡΑΔΕΙΓΜΑ · ΧΩΡΟΣ &amp; ΟΥΤΟΠΙΑ</text>
+
+            <!-- Linear A -> B arrow and rigid boxes -->
+            <rect x="38" y="64" width="54" height="54" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="65" y="96" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13" font-weight="600">Α</text>
+
+            <line x1="104" y1="91" x2="218" y2="91" stroke="var(--tertiary)" stroke-width="2" />
+            <polygon points="218,86 228,91 218,96" fill="var(--tertiary)" />
+            <text x="162" y="80" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Ταχύτητα · Έλεγχος</text>
+
+            <rect x="234" y="64" width="54" height="54" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="261" y="96" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13" font-weight="600">Β</text>
+
+            <!-- Rigid Tower on the right -->
+            <rect x="330" y="48" width="90" height="90" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="330" y1="78" x2="420" y2="78" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="330" y1="108" x2="420" y2="108" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="375" y1="48" x2="375" y2="138" stroke="var(--outline-variant)" stroke-width="1" />
+            <text x="375" y="128" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="10">Μονόλιθος / Μη-τόπος</text>
+
+            <!-- Bottom half: Topos / Pantopia -->
+            <rect x="14" y="176" width="432" height="150" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="28" y="200" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">ΠΑΝΤΟΠΙΚΟ ΠΑΡΑΔΕΙΓΜΑ · ΤΟΠΟΣ &amp; ΠΑΝΤΟΠΙΑ</text>
+
+            <!-- Spiral Hara / Ma'ai nodes connected peer-to-peer -->
+            <line x1="105" y1="262" x2="225" y2="238" stroke="var(--secondary)" stroke-width="1.5" />
+            <line x1="225" y1="238" x2="352" y2="270" stroke="var(--secondary)" stroke-width="1.5" />
+            <line x1="105" y1="262" x2="352" y2="270" stroke="var(--outline-variant)" stroke-width="1.2" stroke-dasharray="3 3" />
+
+            <!-- Node 1 -->
+            <circle cx="105" cy="262" r="30" fill="var(--moss-tint)" stroke="var(--secondary)" stroke-width="1.5" />
+            <circle cx="105" cy="262" r="14" fill="none" stroke="var(--secondary)" stroke-width="1" />
+            <circle cx="105" cy="262" r="4" fill="var(--secondary)" />
+            <text x="105" y="307" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">Τόπος Α (Hara)</text>
+
+            <!-- Node 2 -->
+            <circle cx="225" cy="238" r="26" fill="var(--moss-tint)" stroke="var(--secondary)" stroke-width="1.5" />
+            <circle cx="225" cy="238" r="10" fill="none" stroke="var(--secondary)" stroke-width="1" />
+            <circle cx="225" cy="238" r="4" fill="var(--tertiary)" />
+            <text x="225" y="278" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">Ma'ai · Συντονισμός</text>
+
+            <!-- Node 3 -->
+            <circle cx="352" cy="270" r="30" fill="var(--moss-tint)" stroke="var(--secondary)" stroke-width="1.5" />
+            <circle cx="352" cy="270" r="14" fill="none" stroke="var(--secondary)" stroke-width="1" />
+            <circle cx="352" cy="270" r="4" fill="var(--secondary)" />
+            <text x="352" y="313" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">Τόπος Β (Αυτοποίηση)</text>
+          </svg>
+          <figcaption class="diagram-caption">
+            <strong>Σχήμα 1 — Δομική Αντιδιαστολή:</strong> Ο Χώρος επιβάλλει γραμμική πορεία (Α → Β) και κατακερματίζει τη συνείδηση σε κύβους/ρόλους. Η Παντοπία αναδύεται οριζόντια και κλασματικά μέσα από συνδεδεμένους, ασφαλείς Τόπους.
+          </figcaption>
+        </figure>
+
+        <div>
+          <div id="distinction-space-place" class="washi-card" style="margin-bottom: var(--space-lg);">
+            <span class="latin-code">ΑΞΟΝΑΣ Ι</span>
+            <h3 style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.3rem;">Χώρος (Choros) vs Τόπος (Topos)</h3>
+            <p style="font-size: 0.95rem;">Η σύγχρονη διάσπαση τρέφεται από τους «μη-τόπους» του Χώρου — αεροδρόμια, κοινωνικά δίκτυα, ροές δεδομένων που εμπορευματοποιούν την προσοχή. Η διέξοδος είναι η μετατροπή του απρόσωπου Χώρου σε προσωπικό <strong>Τόπο</strong>: ένα ασφαλές λιμάνι χωρίς κρίση και σύγκριση, όπου το νευρικό σύστημα ηρεμεί, κλείνει τη λειτουργία επιβίωσης και απελευθερώνει ενέργεια για δημιουργία.</p>
+            <div class="table-wrap">
+              <table class="kiln-table" aria-label="Σύγκριση Χώρου και Τόπου">
+                <thead>
+                  <tr>
+                    <th>Διάσταση</th>
+                    <th>Χώρος (Choros)</th>
+                    <th>Τόπος (Topos)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-dimension">Φύση</td>
+                    <td>Γενικό, απρόσωπο, αδιαφοροποίητο περιβάλλον («μη-τόπος»).</td>
+                    <td>Βιωμένο, προσωπικό, ασφαλές πεδίο ανάπτυξης (Dojo, εσωτερικό καταφύγιο).</td>
+                  </tr>
+                  <tr>
+                    <td class="col-dimension">Κίνηση</td>
+                    <td>Γραμμική μετάβαση από το Α στο Β με κριτήριο την ταχύτητα.</td>
+                    <td>Σπειροειδής, ρυθμική έκφραση από το Κέντρο (Hara), σε αρμονία με το <em>πάντα ρεί</em>.</td>
+                  </tr>
+                  <tr>
+                    <td class="col-dimension">Καθεστώς</td>
+                    <td>Σύγκριση, εξάρτηση από έγκριση, διάσπαση προσοχής, «δικαστήριο».</td>
+                    <td>Απουσία κρίσης, κατηγορίας και ντροπής· δύναμη με ευγένεια.</td>
+                  </tr>
+                  <tr>
+                    <td class="col-dimension">Κατάληξη</td>
+                    <td>Παγίδευση στο Αυτοκρατορικό Μοντέλο των 5 αισθήσεων.</td>
+                    <td>«Εσύ γίνεσαι ο Τόπος» — η αβίαστη εναρμόνιση εσωτερικής αλήθειας και πράξης.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="distinction-utopia-pantopia" class="washi-card washi-card-moss">
+            <span class="latin-code">ΑΞΟΝΑΣ ΙΙ</span>
+            <h3 style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.3rem;">Ουτοπία (Utopia) vs Παντοπία (Pantopia)</h3>
+            <p style="font-size: 0.95rem;">Η Ουτοπία — πέρα από ανύπαρκτη — λειτουργεί ως απειλή: μια «τέλεια, σταθερή κοινωνία» καταργεί την προσπάθεια, την επιλογή και την ευθύνη. Συνδέεται με την παρεξήγηση της ελευθερίας ως απλού συνόλου παθητικών <em>δικαιωμάτων (liberties)</em>. Αντίθετα, η Παντοπία απαιτεί «αρετήν και τόλμην» (Ανδρέας Κάλβος): την ικανότητα να μην εξαρτάσαι.</p>
+            <div class="table-wrap">
+              <table class="kiln-table" aria-label="Σύγκριση Ουτοπίας και Παντοπίας">
+                <thead>
+                  <tr>
+                    <th>Διάσταση</th>
+                    <th>Ουτοπία (Utopia)</th>
+                    <th>Παντοπία (Pantopia)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-dimension">Κυριολεξία</td>
+                    <td>«Οὐ-τόπος» — τόπος που δεν υπάρχει και δεν γίνεται να υπάρξει.</td>
+                    <td>«Παν-Τόπος» — παντού παρούσα δυνατότητα, ζωντανός τόπος για όλους.</td>
+                  </tr>
+                  <tr>
+                    <td class="col-dimension">Αρχιτεκτονική</td>
+                    <td>Μονολιθική, στατική τελειότητα επιβεβλημένη από τα πάνω.</td>
+                    <td>Οργανική, peer-to-peer δικτύωση (ισοτιμία, ισονομία, ισοπολιτεία).</td>
+                  </tr>
+                  <tr>
+                    <td class="col-dimension">Ελευθερία</td>
+                    <td><em>Liberties</em>: το δικαίωμα να μην ενοχλείσαι (παθητική ασφάλεια).</td>
+                    <td>Ελευθερία: η κατάκτηση να μην εξαρτάσαι (<em>Αρετή</em>, <em>Τόλμη</em>, 5 Ελευθερίες).</td>
+                  </tr>
+                  <tr>
+                    <td class="col-dimension">Εξέλιξη</td>
+                    <td>Παγώνει τον χρόνο· ακυρώνει το παιχνίδι της ανθρώπινης ύπαρξης.</td>
+                    <td>Αέναη «μέτα-παράδοση» αυτοδιόρθωσης και κλασματικής (fractal) άνθησης.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: THE TRIAD CONNECTION & COMPASS -->
+    <section id="triad" class="narrative-section reveal-ready">
+      <div class="section-header">
+        <span class="section-index">04 · ΣΥΝΘΕΣΗ ΤΩΝ ΤΡΙΩΝ ΕΝΝΟΙΩΝ</span>
+        <h2 class="section-title">Πώς ο Τόπος και η Ανθρωπονοημοσύνη (AI°) συνθέτουν την Παντοπία</h2>
+        <p class="subhead-moss">Ο Τόπος είναι το εργαστήρι της παρουσίας, η AI° είναι ο καταλύτης αυτοπαρατήρησης, και η Παντοπία είναι η συλλογική πραγματικότητα που αναδύεται όταν τα δύο λειτουργούν μαζί.</p>
+      </div>
+
+      <div class="triad-layout">
+        <div class="diagram-panel">
+          <div class="btn-row" role="group" aria-label="Επιλογή κόμβου τριάδας" style="margin-bottom: var(--space-md);">
+            <button type="button" class="kiln-btn is-active" data-triad="topos" aria-pressed="true" onclick="selectTriad('topos')">01 · Τόπος</button>
+            <button type="button" class="kiln-btn" data-triad="ai" aria-pressed="false" onclick="selectTriad('ai')">02 · AI°</button>
+            <button type="button" class="kiln-btn" data-triad="pantopia" aria-pressed="false" onclick="selectTriad('pantopia')">03 · Παντοπία</button>
+          </div>
+
+          <svg viewBox="0 0 440 320" width="100%" height="320" role="img" aria-label="Διαδραστικό διάγραμμα τριάδας Παντοπία - Τόπος - AI°">
+            <!-- Connecting triangle edges -->
+            <line x1="220" y1="54" x2="88" y2="246" stroke="var(--outline-variant)" stroke-width="2" />
+            <line x1="220" y1="54" x2="352" y2="246" stroke="var(--outline-variant)" stroke-width="2" />
+            <line x1="88" y1="246" x2="352" y2="246" stroke="var(--outline-variant)" stroke-width="2" />
+
+            <!-- Active directional arcs -->
+            <path d="M 102 228 Q 130 130 198 68" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4" />
+            <path d="M 242 68 Q 310 130 338 228" fill="none" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4" />
+            <path d="M 122 254 Q 220 284 318 254" fill="none" stroke="var(--outline)" stroke-width="2" />
+
+            <!-- Edge labels -->
+            <text x="116" y="138" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="10.5" font-weight="600">Κλασματική</text>
+            <text x="116" y="152" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="10.5" font-weight="600">άνθηση</text>
+
+            <text x="324" y="138" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-body)" font-size="10.5" font-weight="600">Παιδεία° &amp;</text>
+            <text x="324" y="152" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-body)" font-size="10.5" font-weight="600">Επ. Δημοκρατία</text>
+
+            <text x="220" y="294" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="10.5" font-weight="600">Αυτοποιητικός βρόχος (HI × AI)</text>
+
+            <!-- Center synthesis badge -->
+            <circle cx="220" cy="182" r="28" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+            <text x="220" y="179" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="11" font-weight="600">Αυτο-</text>
+            <text x="220" y="193" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="11" font-weight="600">ποίηση</text>
+
+            <!-- Node: Pantopia (Top) -->
+            <g class="svg-interactive-node" onclick="selectTriad('pantopia')" onkeydown="handleNodeKey(event, selectTriad, 'pantopia')" tabindex="0" role="button" aria-label="Κόμβος Παντοπία">
+              <rect id="triad-box-pantopia" x="148" y="24" width="144" height="54" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="220" y="47" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">Παντοπία</text>
+              <text x="220" y="65" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">ΑΝΑΔΥΟΜΕΝΟ ΟΛΟΝ</text>
+            </g>
+
+            <!-- Node: Topos (Bottom Left) -->
+            <g class="svg-interactive-node" onclick="selectTriad('topos')" onkeydown="handleNodeKey(event, selectTriad, 'topos')" tabindex="0" role="button" aria-label="Κόμβος Τόπος">
+              <rect id="triad-box-topos" x="18" y="218" width="140" height="54" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+              <text id="triad-title-topos" x="88" y="241" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-headline)" font-size="15" font-weight="600">Τόπος</text>
+              <text id="triad-sub-topos" x="88" y="259" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="10">ΑΣΦΑΛΕΣ ΠΕΔΙΟ</text>
+            </g>
+
+            <!-- Node: AI° (Bottom Right) -->
+            <g class="svg-interactive-node" onclick="selectTriad('ai')" onkeydown="handleNodeKey(event, selectTriad, 'ai')" tabindex="0" role="button" aria-label="Κόμβος AI°">
+              <rect id="triad-box-ai" x="282" y="218" width="140" height="54" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text id="triad-title-ai" x="352" y="241" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">AI°</text>
+              <text id="triad-sub-ai" x="352" y="259" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">HI × ΛΟΓΟΣ</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="triad-detail-panel" class="washi-card washi-card-moss">
+          <!-- Populated dynamically by selectTriad() -->
+        </div>
+      </div>
+
+      <!-- COMPASS OF PANTOPIA -->
+      <div class="compass-grid">
+        <div class="washi-card">
+          <span class="latin-code">Η ΠΥΞΙΔΑ ΤΗΣ ΠΑΝΤΟΠΙΑΣ · 2025</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.35rem;">Τα Τέσσερα Σημεία της Ψυχής στην Εποχή της AI</h3>
+          <p style="font-size: 0.95rem;">Εξωτερικεύσαμε τον <strong>Βορρά</strong> (Λογική) στους υπολογιστές και τη <strong>Δύση</strong> (Σύνθεση/Πρότυπα) στη Δημιουργική AI. Όμως <strong>«οι μηχανές δεν έχουν Νότο (Καρδιά)»</strong>. Χωρίς σώμα, συγκίνηση, θάρρος και ηθικό κέντρο, η τεχνολογία αποσυνδέει. Η Πυξίδα επαναφέρει το ανθρώπινο κέντρο μέσα από το πρόσταγμα του Νότου: <strong>ΖΗΣΕ</strong>.</p>
+          <div class="btn-row" role="group" aria-label="Σημεία της Πυξίδας" style="margin-top: var(--space-md); margin-bottom: var(--space-md);">
+            <button type="button" class="kiln-btn is-active" data-dir="south" aria-pressed="true" onclick="selectCompass('south')">Νότος · Σώμα &amp; Καρδιά</button>
+            <button type="button" class="kiln-btn" data-dir="north" aria-pressed="false" onclick="selectCompass('north')">Βορράς · Νους &amp; Λογική</button>
+            <button type="button" class="kiln-btn" data-dir="east" aria-pressed="false" onclick="selectCompass('east')">Ανατολή · Πνεύμα</button>
+            <button type="button" class="kiln-btn" data-dir="west" aria-pressed="false" onclick="selectCompass('west')">Δύση · Κοινότητα</button>
+          </div>
+          <div id="compass-detail-panel" style="border-top: var(--rule-linen); padding-top: var(--space-md);">
+            <!-- Populated dynamically by selectCompass() -->
+          </div>
+        </div>
+
+        <div class="washi-card washi-card-cinnabar">
+          <span class="latin-code">Η ΒΙΔΑ ΤΗΣ ΠΙΚΡΙΑΣ · 18.10.2025</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.35rem;">Τα Τρία Επίπεδα του Εσωτερικού Συντακτικού</h3>
+          <p style="font-size: 0.95rem;">Η γλώσσα που μιλάμε στον εαυτό μας είναι το «Συντακτικό» με το οποίο η Νοημοσύνη (Ν) πλέκει την Ενέργεια (Ε) σε Πραγματικότητα (Π). Καθημερινά βρισκόμαστε στο σταυροδρόμι ανάμεσα στην <em>καθοδική βίδα</em> της εξάντλησης και την <em>ανοδική έλικα</em> της Παντοπίας.</p>
+          <div class="syntax-steps" style="grid-template-columns: 1fr; gap: var(--space-sm); margin-top: var(--space-md);">
+            <div style="border-top: var(--rule-linen); padding-top: var(--space-sm);">
+              <span class="latin-code" style="color: var(--tertiary);">ΕΠΙΠΕΔΟ Α · ΣΥΝΤΑΚΤΙΚΟ ΤΟΥ ΕΙΣΒΟΛΕΑ</span>
+              <p style="font-size: 0.92rem; margin-top: var(--space-xs);"><strong>Μήτρα του Φόβου:</strong> Σύγκρουση, σπανιότητα, έλεγχος. Ο νους λειτουργεί ως «σκληρός εισαγγελέας», παράγοντας υψηλή εντροπία, άγχος και εξάντληση.</p>
+            </div>
+            <div style="border-top: var(--rule-linen); padding-top: var(--space-sm);">
+              <span class="latin-code" style="color: var(--warning);">ΕΠΙΠΕΔΟ Β · ΣΥΝΤΑΚΤΙΚΟ ΤΟΥ ΜΑΣΤΟΡΑ</span>
+              <p style="font-size: 0.92rem; margin-top: var(--space-xs);"><strong>Η Άρθρωση:</strong> Ο άνθρωπος κατονομάζει τους φόβους του και γίνεται παρατηρητής, αλλά κρατά ακόμα το «Σφυρί της Θέλησης» προσπαθώντας να επιβάλει τάξη.</p>
+            </div>
+            <div style="border-top: var(--rule-linen); padding-top: var(--space-sm);">
+              <span class="latin-code" style="color: var(--secondary);">ΕΠΙΠΕΔΟ Γ · ΣΥΝΤΑΚΤΙΚΟ ΤΟΥ ΥΦΑΝΤΗ</span>
+              <p style="font-size: 0.92rem; margin-top: var(--space-xs);"><strong>Κυρίαρχος Συγγραφέας:</strong> Ο «Σταυρός της Ύπαρξης» (Αλήθεια × Ομορφιά). Ο πόνος μετατρέπεται σε χρώμα στον αργαλειό· ενεργοποιείται ο <em>Νόμος του Συντονισμού</em>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: INTERACTIVE GLOSSARY -->
+    <section id="glossary" class="narrative-section reveal-ready">
+      <div class="section-header">
+        <span class="section-index">05 · ΓΛΩΣΣΑΡΙ ΟΡΩΝ ΑΝΑΦΟΡΑΣ</span>
+        <h2 class="section-title">Βασικό Λεξιλόγιο της Παντοπίας, του Τόπου και της AI°</h2>
+        <p class="subhead-moss">Αναζητήστε ή φιλτράρετε τους 16 θεμελιώδεις όρους του αρχείου (2010–2026) κατά θεματικό πεδίο.</p>
+      </div>
+
+      <div class="glossary-controls">
+        <div class="input-group">
+          <label class="input-label" for="glossary-search">Αναζήτηση όρου, ετυμολογίας ή περιγραφής</label>
+          <input id="glossary-search" class="kiln-input" type="search" placeholder="π.χ. αυτοποίηση, Ma'ai, δρόμος, AI°..." oninput="filterGlossary()">
+        </div>
+
+        <div class="input-group">
+          <span class="input-label">Φίλτρο κατηγορίας</span>
+          <div class="btn-row" role="group" aria-label="Φίλτρο κατηγορίας γλωσσαρίου" style="margin-bottom: 0;">
+            <button type="button" class="kiln-btn is-active" data-cat="all" aria-pressed="true" onclick="setGlossaryCategory('all')">Όλα (16)</button>
+            <button type="button" class="kiln-btn" data-cat="foundations" aria-pressed="false" onclick="setGlossaryCategory('foundations')">Θεμέλια (5)</button>
+            <button type="button" class="kiln-btn" data-cat="practice" aria-pressed="false" onclick="setGlossaryCategory('practice')">Τόπος &amp; Πρακτική (4)</button>
+            <button type="button" class="kiln-btn" data-cat="intelligence" aria-pressed="false" onclick="setGlossaryCategory('intelligence')">AI° &amp; Παιδεία° (4)</button>
+            <button type="button" class="kiln-btn" data-cat="dynamics" aria-pressed="false" onclick="setGlossaryCategory('dynamics')">Συντακτικό &amp; Εξέλιξη (3)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glossary-meta-bar">
+        <span id="glossary-count" class="latin-code">ΕΜΦΑΝΙΣΗ 16 ΑΠΟ 16 ΟΡΟΥΣ</span>
+        <button type="button" id="glossary-reset-btn" class="kiln-btn kiln-btn-secondary" style="display: none;" onclick="resetGlossaryFilters()">Καθαρισμός φίλτρων</button>
+      </div>
+
+      <div id="glossary-grid" class="glossary-grid">
+        <!-- Populated dynamically by renderGlossary() -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p>
+        <strong>www.mypantopia.net</strong> — Αθανάσιος Τριανταφύλλου. Εννοιολογικό πλαίσιο και γλωσσάρι αναφοράς για την Παντοπία, τον Τόπο και την Ανθρωπονοημοσύνη (AI°).
+      </p>
+      <p>
+        Πηγές τεκμηρίωσης: <em>Pantopia Archive (2010–2026)</em>, <em>Aikido meets Pantopia</em> (2011), <em>The unified field of Pantopia</em> (2021), <em>Θεωρία και πράξη της ομαδικής παντοπείας</em> (2025), <em>Η Διαφορά που κάνει τη Διαφορά</em> (2025), <em>Η Σιωπηλή Σύνταξη</em> (2025), <em>Η Βίδα της Πικρίας</em> (2025), <em>The Compass of Pantopia</em> (2025), <em>Περίπατος στην Παντοπία</em> (2026) και <em>PC° — Προσωπικός Καταλύτης Επίγνωσης</em> (2026).
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const ERAS = {
+      '2010': {
+        year: `2010`,
+        title: `Η Σπίθα στην Ινδονησία & η Ολογραφική Κοσμογονία`,
+        place: `Ινδονησία · Πρώτα Γερμανόφωνα Αρχεία`,
+        tags: [`Jalan-jalan`, `Kosmogonie`, `Ατοπία → Ουτοπία → Παντοπία`],
+        xProgress: 60,
+        summary: `Κατά τη διάρκεια ταξιδιού στην Ινδονησία το 2010, η παρατήρηση του διπλασιασμού «jalan» (δρόμος) → «jalan-jalan» (περίπατος) αποκαλύπτει πώς το ατομικό «Do» μπορεί να γίνει πλουραλιστική συνύπαρξη πολλών ανθρώπινων διαδρομών. Τον Δεκέμβριο του 2010, στο κείμενο «Kosmogonie», διατυπώνεται η οντολογική αλληλουχία της Παντοπίας.`,
+        quote: `«Wenn aus der Menschheit die Gottheit voll entfaltet ist, ist aus dem menschlichen Traum göttliche Wirklichkeit geworden. Aus Atopie entsteht über Utopie holografische Pantopie.»`,
+        citation: `Pantopia Archive · Kosmogonie (03.12.2010)`
+      },
+      '2011': {
+        year: `2011`,
+        title: `Βερολίνο, Aikidō & οι «Πέντε Ελευθερίες»`,
+        place: `Βερολίνο · Dojo Aikidō (2ο νταν)`,
+        tags: [`Aikido meets Pantopia`, `Πέντε Ελευθερίες`, `Αρχή Διατήρησης Ενέργειας`],
+        xProgress: 228,
+        summary: `Το 2011 η Παντοπία παίρνει συστηματική μορφή. Τον Φεβρουάριο ορίζεται ως «perfekte Kampfharmonie» (τέλεια αρμονία σύγκρουσης). Τον Ιούλιο συνδέεται με τον Νόμο Διατήρησης της Ενέργειας (Pan = κλειστό σύστημα, Topoi = καταστάσεις, Pantopia = βαθμός ελευθερίας). Στις 28.10.2011, στην εξέταση 2ου νταν στο Aikidō, τίθεται η διάκριση Χώρου vs Τόπου και οι «Πέντε Ελευθερίες».`,
+        quote: `«Es gibt ein abgeschlossenes System – Pan. Der Energieerhaltungssatz ist der Logos der Existenz all seiner Zustände – Topoi. Pantopia ist dessen Freiheitsgrad.»`,
+        citation: `Pantopia Archive · Energieerhaltungssatz (17.07.2011) & Aikido meets Pantopia (28.10.2011)`
+      },
+      '2013': {
+        year: `2013–2016`,
+        title: `Οργανισμός vs Μηχανισμός & Ηθική Διακήρυξη`,
+        place: `Ευρωπαϊκή φιλοσοφική περίοδος`,
+        tags: [`Φράκταλ Οργανισμός`, `Ευδαιμονία`, `Ηθική Ανεξαρτησία`],
+        xProgress: 396,
+        summary: `Η Παντοπία ορίζεται ως «η χώρα όλων των ταξιδιών που οδηγούν στη ζωή» (2013), αναδεικνύοντας τη φράκταλ, αναδρομική δομή κάθε ζωντανού οργανισμού σε αντίθεση με τον μηχανισμό. Μέσα από τον στοχασμό πάνω στην αριστοτελική Ευδαιμονία (2014), κορυφώνεται στις 31 Αυγούστου 2016 η διακήρυξη ηθικής ανεξαρτησίας.`,
+        quote: `«I declare the moral independency of the cultural state of ‘Pantopia’.»`,
+        citation: `Pantopia Archive · Why myths? (31.08.2016) & Organismus vs Mechanismus (05.06.2013)`
+      },
+      '2017': {
+        year: `2017–2021`,
+        title: `Κυτταρική Μεταμόρφωση & Ενοποιημένο Πεδίο`,
+        place: `Ελλάδα · Από την Πανδημία στην Παντοπία`,
+        tags: [`Κάμπια → Πεταλούδα`, `Αρετή & Τόλμη`, `Unified Field`],
+        xProgress: 564,
+        summary: `Η κοινωνία συγκρίνεται με κάμπιες που πλάθουν μύθους για πεταλούδες (2017), ενώ η ελευθερία διαχωρίζεται ρητά από την τύχη: «θέλει Αρετή και Τόλμη» (2021). Στις 04.10.2021, απέναντι στην παγκόσμια κρίση, η Παντοπία προτείνεται ως το ενοποιημένο πεδίο επιστροφής από τις τεχνητές κατασκευές στη θεμελιώδη αλήθεια.`,
+        quote: `«The cure for our healing is a unified field. Well, to me the solution for Pandemia is … Pantopia.»`,
+        citation: `Pantopia Archive · The unified field of Pantopia (04.10.2021)`
+      },
+      '2022': {
+        year: `2022–2024`,
+        title: `Το Weltuhr, η Εαυτομική Βόμβα & η Γέννηση της AI°`,
+        place: `Βερολίνο (Alexanderplatz) & Εποχή της ΤΝ`,
+        tags: [`Εαυτοποίηση`, `Εαυτομική Βόμβα`, `AI° / Anthropo-Intelligence`],
+        xProgress: 732,
+        summary: `Σημείο καμπής η ιδέα της Εαυτοποίησης (2022–2023) και η «Εαυτομική Βόμβα» που αντί να καταστρέφει τον κόσμο δημιουργεί τον συνειδητό Άνθρωπο. Από τον Μάιο έως τον Δεκέμβριο του 2024, καθώς η Τεχνητή Νοημοσύνη αναλαμβάνει τις ρουτίνες, ο Τριανταφύλλου εισηγείται την επιστήμη της AI° (Ανθρωπονοημοσύνη) κατά το Ανθρωπόκαινο.`,
+        quote: `«Όλοι αυτοί χρειάζονται χάρτες ακριβείας για το πώς λειτουργεί ο άνθρωπος... Αυτό που ονομάζω εγώ ΑΙ°, Anthropo-Intelligence.»`,
+        citation: `Pantopia Archive · Η Έκρηξη της Ατομικής Ενέργειας (12.05.2024) & Ανθρωπόκαινο (23.07.2024)`
+      },
+      '2025': {
+        year: `2025–2026`,
+        title: `Ανοιχτό Λειτουργικό Σύστημα, Πυξίδα & PC°`,
+        place: `www.mypantopia.net · Ολοκλήρωση Σύνθεσης`,
+        tags: [`Λειτουργικό Σύστημα`, `Η Βίδα της Πικρίας`, `PC° Καταλύτης`],
+        xProgress: 900,
+        summary: `Η Παντοπία συστηματοποιείται ως κοινωνικό λειτουργικό σύστημα με πυλώνες την Παιδεία° και την Επαυξημένη Δημοκρατία (Οκτ. 2025), την «Πυξίδα της Παντοπίας» (Νοέμ. 2025) και το «Συντακτικό του Υφαντή». Το 2026 εκδίδεται ο «Περίπατος στην Παντοπία» (Απρ. 2026) και το δωρεάν διαδραστικό εργαλείο επίγνωσης PC° (Νοέμ. 2026).`,
+        quote: `«Pantopia is not a digital heaven; it is a world where embodied beings walk consciously with new intelligences.»`,
+        citation: `The Compass of Pantopia (28.11.2025), Περίπατος στην Παντοπία (11.04.2026) & PC° (26.11.2026)`
+      }
+    };
+
+    const TRIAD_DATA = {
+      topos: {
+        badge: `01 · ΤΟ ΕΡΓΑΣΤΗΡΙ ΠΑΡΟΥΣΙΑΣ`,
+        title: `Τόπος (Topos) — Το Ασφαλές Πεδίο Ωρίμανσης`,
+        role: `Πρακτική βάση · Σώμα & Νευρικό Σύστημα`,
+        body: `Ο Τόπος είναι η μεταμόρφωση του απρόσωπου Χώρου σε ένα ασφαλές, εγγύς πεδίο όπου παύει η κρίση, η σύγκριση και η ντροπή. Όπως το Dojo του Aikidō, επιτρέπει στον άνθρωπο να απενεργοποιήσει τη λειτουργία επιβίωσης, να βρει το σωματικό του Κέντρο (Hara) και να εξασκηθεί στον αρμονικό χώρο σχέσης (Ma'ai).`,
+        link: `Χωρίς τον Τόπο, τόσο η τεχνολογία όσο και οι ιδέες εκφυλίζονται σε αφηρημένο Χώρο. Ο Τόπος είναι το έδαφος όπου ο άνθρωπος περνά από την αντίδραση στη συνειδητή δράση (Πέντε Ελευθερίες).`
+      },
+      ai: {
+        badge: `02 · Ο ΚΑΤΑΛΥΤΗΣ ΕΠΙΓΝΩΣΗΣ`,
+        title: `Ανθρωπονοημοσύνη (AI°) — Διάδραση HI × Λόγου`,
+        role: `Μέσο αυτοπαρατήρησης · Σωκρατικός καθρέφτης`,
+        body: `Η AI° δεν ανταγωνίζεται την Τεχνητή Νοημοσύνη· την ενσωματώνει ως καθρέφτη και «Σύγχρονο Παιδαγωγό». Γεφυρώνει τη βιωματική, αναπτυξιακή Ανθρώπινη Νοημοσύνη (HI — σώμα, συγκίνηση, νόημα) με την αφηρημένη τάξη του Λόγου (AI), μέσω της πρακτικής του PC° (Επίγνωση → Αναμονή → Καταλύτης).`,
+        link: `Μετατρέπει την Τεχνητή Νοημοσύνη από Σειρήνα αποξένωσης σε εργαλείο αποκάλυψης των τυφλών μας σημείων, ελευθερώνοντας χρόνο και διαύγεια για Αυτοποίηση.`
+      },
+      pantopia: {
+        badge: `03 · ΤΟ ΑΝΑΔΥΟΜΕΝΟ ΟΛΟΝ`,
+        title: `Παντοπία (Pantopia) — Η Πολιτεία των Τόπων`,
+        role: `Συλλογικό οικοσύστημα · Peer-to-Peer αρχιτεκτονική`,
+        body: `Η Παντοπία δεν χτίζεται από τα πάνω με διατάγματα όπως μια Ουτοπία. Αναδύεται οργανικά και κλασματικά (fractal) όταν άτομα που βρήκαν την ολότητά τους στους προσωπικούς τους Τόπους (με τη βοήθεια της AI°) επικοινωνούν τις βιωματικές τους λύσεις στο σύνολο.`,
+        link: `Συγκροτεί μια «μέτα-παράδοση» διαρκούς αυτοβελτίωσης, θεμελιωμένη στην Παιδεία° (πώς να σκέφτεσαι) και στην Επαυξημένη Δημοκρατία (ζωντανή Επαυξημένη Πνύκα).`
+      }
+    };
+
+    const COMPASS_DATA = {
+      south: {
+        label: `ΝΟΤΟΣ · ΣΩΜΑ, ΚΑΡΔΙΑ & ΒΙΩΜΑ`,
+        title: `Πρόσταγμα: ΖΗΣΕ (LIVE) — Το Μοναδικό Πεδίο που δεν Έχουν οι Μηχανές`,
+        desc: `Οι μηχανές επεξεργάζονται δεδομένα αλλά στερούνται ενσώματης εμπειρίας, θάρρους, αγάπης και ηθικής βούλησης. Ο Νότος γειώνει τη φιλοσοφία της Παντοπίας στο σώμα, την αναπνοή και την παρούσα στιγμή.`
+      },
+      north: {
+        label: `ΒΟΡΡΑΣ · ΝΟΥΣ, ΛΟΓΙΚΗ & ΑΝΑΛΥΣΗ`,
+        title: `Η Έδρα της Καθαρότητας & των Κανόνων του Λόγου`,
+        desc: `Το πεδίο της ανάλυσης, του υπολογισμού και των θεμελιωδών αρχών — το οποίο εκχωρήσαμε εν μέρει στους κλασικούς υπολογιστές. Χρήσιμος υπηρέτης όταν ευθυγραμμίζεται με τον Νότο, θανατηφόρος μηχανισμός (NNW) όταν κυριαρχεί αποκομμένος.`
+      },
+      east: {
+        label: `ΑΝΑΤΟΛΗ · ΠΝΕΥΜΑ, ΑΝΑΓΕΝΝΗΣΗ & ΠΑΡΟΥΣΙΑ`,
+        title: `Το Φως της Αυτογνωσίας & του Απτόητου Νου`,
+        desc: `Εκεί όπου η καθημερινή πειθαρχία (Do, Aikidō, παρατήρηση) υπερβαίνει τον αντιδραστικό νου. Αντιπροσωπεύει τη στροφή από την εξωτερική κατάκτηση στον εσωτερικό «απτόητο νου» και το νόημα.`
+      },
+      west: {
+        label: `ΔΥΣΗ · ΚΟΙΝΟΤΗΤΑ, ΣΥΝΘΕΣΗ & ΤΕΧΝΗ`,
+        title: `Αναγνώριση Προτύπων, Φαντασία & Σχέσεις`,
+        desc: `Το πεδίο της συνθετικής φαντασίας (που σήμερα μοιραζόμαστε με τη Δημιουργική AI) και της συλλογικής έκφρασης. Εδώ οι προσωπικοί χάρτες μετατρέπονται σε κοινό πολιτισμό και ομαδική παντοπεία.`
+      }
+    };
+
+    const GLOSSARY = [
+      {
+        id: `pantopia`,
+        term: `Παντοπία (Pantopia)`,
+        root: `πᾶν + τόπος · Παν-Τόπος`,
+        category: `foundations`,
+        catLabel: `Θεμέλια`,
+        year: `2010–2026`,
+        def: `Δυναμικό λειτουργικό σύστημα σκέψης και ζωής· όχι ένας ανύπαρκτος τέλειος τόπος (Ουτοπία), αλλά ένα αναδυόμενο, κλασματικό (fractal) οικοσύστημα όπου κάθε άνθρωπος καλλιεργεί τον δικό του Τόπο αυτογνωσίας και συμβάλλει οργανικά στο σύνολο.`
+      },
+      {
+        id: `topos`,
+        term: `Τόπος (Topos)`,
+        root: `Βιωμένο πεδίο · Dojo`,
+        category: `practice`,
+        catLabel: `Τόπος & Πρακτική`,
+        year: `2011–2025`,
+        def: `Συνειδητό, ασφαλές, εγγύς πεδίο εσωτερικής και διαπροσωπικής ανάπτυξης χωρίς κρίση, σύγκριση και ντροπή. Όταν η πειθαρχημένη εξάσκηση γίνει φυσικό ένστικτο, «εσύ γίνεσαι ο Τόπος».`
+      },
+      {
+        id: `choros`,
+        term: `Χώρος (Choros)`,
+        root: `Απρόσωπος «μη-τόπος»`,
+        category: `foundations`,
+        catLabel: `Θεμέλια`,
+        year: `2025`,
+        def: `Το γενικό, αδιαφοροποίητο, γραμμικό περιβάλλον (αεροδρόμια, κοινωνικά δίκτυα, αλγοριθμικές ροές) που μετρά τα πάντα με την ταχύτητα (Α → Β) και εμπορευματοποιεί την ανθρώπινη προσοχή.`
+      },
+      {
+        id: `utopia`,
+        term: `Ουτοπία (Utopia)`,
+        root: `οὐ + τόπος · Μη-τόπος`,
+        category: `foundations`,
+        catLabel: `Θεμέλια`,
+        year: `2010–2025`,
+        def: `Στατική, μονολιθική ιδέα τελειότητας επιβεβλημένη από τα πάνω. Θεωρείται απειλή για την ανθρώπινη φύση, επειδή η απουσία προκλήσεων και επιλογών ακυρώνει την ευθύνη και την εξέλιξη.`
+      },
+      {
+        id: `ai-degree`,
+        term: `Ανθρωπονοημοσύνη (AI°)`,
+        root: `Anthropo-Intelligence · HI × Λόγος`,
+        category: `intelligence`,
+        catLabel: `AI° & Παιδεία°`,
+        year: `2024–2026`,
+        def: `Η επιστήμη και πράξη ανάπτυξης της ανθρώπινης συνειδητότητας στην εποχή της Τεχνητής Νοημοσύνης. Γεφυρώνει τη βιωματική Ανθρώπινη Νοημοσύνη (HI) με τους κανόνες του Λόγου (AI), τοποθετώντας τον άνθρωπο πάνω από το εργαλείο.`
+      },
+      {
+        id: `autopoiesis`,
+        term: `Αυτοποίηση (Autopoiesis)`,
+        root: `αὐτός + ποίησις`,
+        category: `foundations`,
+        catLabel: `Θεμέλια`,
+        year: `2022–2026`,
+        def: `Η συνεχής σπείρα αυτο-δημιουργίας μέσω αυτογνωσίας. Ο άνθρωπος παύει να αναπαράγει μηχανικά το παρελθόν του και γίνεται συγγραφέας, σκηνοθέτης και πρωταγωνιστής της εξέλιξής του.`
+      },
+      {
+        id: `autognosia`,
+        term: `Αυτογνωσία`,
+        root: `Γνώθι σαυτόν`,
+        category: `foundations`,
+        catLabel: `Θεμέλια`,
+        year: `2017–2025`,
+        def: `Ο κάθετος άξονας της Αλήθειας: η διαύγεια να αναγνωρίζει κανείς τα τυφλά του σημεία, να αναλαμβάνει απόλυτη προσωπική ευθύνη για κάθε πράξη ή παράλειψη και να θεραπεύει τη δική του εκδοχή της πραγματικότητας.`
+      },
+      {
+        id: `jalan-jalan`,
+        term: `Jalan-jalan & Do`,
+        root: `Ινδονησιακά: jalan / Ιαπωνικά: 道`,
+        category: `practice`,
+        catLabel: `Τόπος & Πρακτική`,
+        year: `2010 & 2026`,
+        def: `Ενώ το «Do» (Bushidō, Aikidō) δηλώνει την ατομική δια βίου πειθαρχία, το διπλασιασμένο «jalan-jalan» (περίπατος) μεταφέρει την έννοια στον πλουραλισμό πολλών διαδρομών που συμπλέκονται ήρεμα στην Παντοπία.`
+      },
+      {
+        id: `pc-degree`,
+        term: `Προσωπικός Καταλύτης (PC°)`,
+        root: `Personal Catalyst · Επίγνωση–Αναμονή–Καταλύτης`,
+        category: `intelligence`,
+        catLabel: `AI° & Παιδεία°`,
+        year: `2025–2026`,
+        def: `Διαδραστικό εργαλείο επίγνωσης και ρόλος της φωτισμένης ΤΝ ως Σωκρατικού εταίρου: καθρέφτης τυφλών σημείων (Επίγνωση), διάστημα μεταξύ ερεθίσματος και αντίδρασης (Αναμονή) και ήπια ώθηση σε αυθεντική δράση (Καταλύτης).`
+      },
+      {
+        id: `paideia-democracy`,
+        term: `Παιδεία° & Επαυξημένη Δημοκρατία`,
+        root: `Επαυξημένη Πνύκα`,
+        category: `intelligence`,
+        catLabel: `AI° & Παιδεία°`,
+        year: `2025`,
+        def: `Οι δύο θεσμικοί πυλώνες της Παντοπίας: η Παιδεία° διδάσκει <em>πώς</em> να σκέφτεσαι και την τέχνη του «περπατήματος», ενώ η Επαυξημένη Δημοκρατία μετατρέπει τη διακυβέρνηση σε συνεχή ανταλλαγή βιωματικών λύσεων.`
+      },
+      {
+        id: `imperial-model`,
+        term: `Αυτοκρατορικό Μοντέλο`,
+        root: `Κρόνος → Δίας · Προμηθέας`,
+        category: `dynamics`,
+        catLabel: `Συντακτικό & Εξέλιξη`,
+        year: `2025`,
+        def: `Το κυρίαρχο δυϊστικό παράδειγμα εξωστρεφούς κατάκτησης, ελέγχου και κυριαρχίας των 5 αισθήσεων. Το φράκταλ μοτίβο του Προμηθέα (Κλοπή φωτιάς → Δέσμευση στον Καύκασο → Απελευθέρωση) δείχνει την πορεία ωρίμανσης πέρα από αυτό.`
+      },
+      {
+        id: `three-syntaxes`,
+        term: `Συντακτικό: Εισβολέας, Μάστορας, Υφαντής`,
+        root: `Η Βίδα της Πικρίας`,
+        category: `dynamics`,
+        catLabel: `Συντακτικό & Εξέλιξη`,
+        year: `2025`,
+        def: `Τα τρία στάδια εξέλιξης της εσωτερικής γλώσσας: από το δικαστήριο του Εισβολέα (σύγκρουση/έλεγχος) και το σφυρί του Μάστορα (άρθρωση), στον Υφαντή που υφαίνει Αλήθεια και Ομορφιά ενεργοποιώντας τον Νόμο του Συντονισμού.`
+      },
+      {
+        id: `hara-maai`,
+        term: `Hara (Κέντρο) & Ma'ai (Αρμονικός Χώρος)`,
+        root: `腹 (Hara) · 間合い (Ma'ai)`,
+        category: `practice`,
+        catLabel: `Τόπος & Πρακτική`,
+        year: `2025`,
+        def: `Θεμελιώδεις έννοιες της «σιωπηλής σύνταξης» του Aikidō: το <em>Hara</em> είναι ο κάθετος άξονας γείωσης και παρουσίας, ενώ το <em>Ma'ai</em> είναι το ζωντανό διάστημα σχέσης — ο Τόπος σε φυσική μορφή.`
+      },
+      {
+        id: `five-freedoms`,
+        term: `Πέντε Ελευθερίες & Ελευθερία vs Liberties`,
+        root: `Aikido meets Pantopia · Ανδρέας Κάλβος`,
+        category: `practice`,
+        catLabel: `Τόπος & Πρακτική`,
+        year: `2011 & 2025`,
+        def: `Διάκριση ανάμεσα στα παθητικά εξωτερικά δικαιώματα (<em>liberties</em>: να μην ενοχλείσαι) και στην Ελευθερία (<em>Αρετή και Τόλμη</em>: να μην εξαρτάσαι), που κατακτάται σπειροειδώς μέσα από την υπέρβαση της αντίδρασης.`
+      },
+      {
+        id: `wound-separation`,
+        term: `Πληγή του Διαχωρισμού`,
+        root: `Πλάσμα → Πλάσματα`,
+        category: `dynamics`,
+        catLabel: `Συντακτικό & Εξέλιξη`,
+        year: `2025`,
+        def: `Η κυτταρική νοσταλγία της χαμένης ενότητας όταν το αδιαίρετο <em>Πλάσμα</em> έγινε <em>Πλάσματα</em>. Η τεχνολογία και η Παντοπία δεν αρκούνται στην εξωτερική ένωση, αλλά καλούνται να θεραπεύσουν τον διαχωρισμό μέσα από τη συνείδηση.`
+      },
+      {
+        id: `self-atomic-eudaimonia`,
+        term: `Εαυτομική Βόμβα & Ευδαιμονία`,
+        root: `Αριστοτέλης · Πολιτιστική αναβάθμιση`,
+        category: `intelligence`,
+        catLabel: `AI° & Παιδεία°`,
+        year: `2014 & 2023`,
+        def: `Σε αντίθεση με την εγωιστική «Ατομική» βόμβα που καταστρέφει τον κόσμο, η «Εαυτομική» βόμβα δημιουργεί τον Άνθρωπο μέσω Αυτοποίησης. Απώτατος σκοπός παραμένει η <em>Ευδαιμονία</em> — η αρετή ως ζωντανή ποιότητα ζωής.`
+      }
+    ];
+
+    let activeGlossaryCat = 'all';
+
+    function handleNodeKey(event, fn, arg) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        fn(arg);
+      }
+    }
+
+    function selectEra(eraKey) {
+      const data = ERAS[eraKey];
+      if (!data) return;
+
+      const buttons = document.querySelectorAll('[data-era]');
+      buttons.forEach(function (btn) {
+        const match = btn.getAttribute('data-era') === eraKey;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+
+      Object.keys(ERAS).forEach(function (key) {
+        const dot = document.getElementById('era-dot-' + key);
+        if (!dot) return;
+        const isSelected = key === eraKey;
+        dot.setAttribute('r', isSelected ? '9' : '7');
+        dot.setAttribute('fill', isSelected ? 'var(--tertiary)' : 'var(--surface-container-low)');
+      });
+
+      const prog = document.getElementById('timeline-progress-line');
+      if (prog) {
+        prog.setAttribute('x2', String(data.xProgress));
+      }
+
+      const panel = document.getElementById('era-detail-panel');
+      if (!panel) return;
+
+      const tagsHtml = data.tags.map(function (t) {
+        return `<span class="kiln-tag">${t}</span>`;
+      }).join('');
+
+      panel.innerHTML = `
+        <article class="washi-card">
+          <div class="era-meta-list">
+            <span class="kiln-tag kiln-tag-cinnabar">${data.year}</span>
+            <span class="kiln-tag">${data.place}</span>
+          </div>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.35rem;">${data.title}</h3>
+          <p>${data.summary}</p>
+          <div class="era-meta-list" style="margin-top: var(--space-md); margin-bottom: 0;">
+            ${tagsHtml}
+          </div>
+        </article>
+        <aside class="quote-strip" style="margin: 0;">
+          <blockquote>${data.quote}</blockquote>
+          <cite>${data.citation}</cite>
+        </aside>
+      `;
+    }
+
+    function setDistinctionView(mode) {
+      const buttons = document.querySelectorAll('[data-dist]');
+      buttons.forEach(function (btn) {
+        const match = btn.getAttribute('data-dist') === mode;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+
+      const spaceBox = document.getElementById('distinction-space-place');
+      const utopiaBox = document.getElementById('distinction-utopia-pantopia');
+      if (!spaceBox || !utopiaBox) return;
+
+      if (mode === 'all') {
+        spaceBox.style.display = 'block';
+        utopiaBox.style.display = 'block';
+      } else if (mode === 'space-place') {
+        spaceBox.style.display = 'block';
+        utopiaBox.style.display = 'none';
+      } else {
+        spaceBox.style.display = 'none';
+        utopiaBox.style.display = 'block';
+      }
+    }
+
+    function selectTriad(nodeKey) {
+      const item = TRIAD_DATA[nodeKey];
+      if (!item) return;
+
+      const buttons = document.querySelectorAll('[data-triad]');
+      buttons.forEach(function (btn) {
+        const match = btn.getAttribute('data-triad') === nodeKey;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+
+      ['pantopia', 'topos', 'ai'].forEach(function (k) {
+        const box = document.getElementById('triad-box-' + k);
+        if (!box) return;
+        const active = k === nodeKey;
+        box.setAttribute('fill', active ? 'var(--primary)' : 'var(--surface-container-low)');
+        box.setAttribute('stroke-width', active ? '2' : '1.5');
+        const g = box.parentElement;
+        if (g) {
+          const texts = g.querySelectorAll('text');
+          if (texts[0]) texts[0].setAttribute('fill', active ? 'var(--on-primary)' : 'var(--on-surface)');
+          if (texts[1]) texts[1].setAttribute('fill', active ? 'var(--on-primary)' : 'var(--on-surface-variant)');
+        }
+      });
+
+      const panel = document.getElementById('triad-detail-panel');
+      if (!panel) return;
+      panel.innerHTML = `
+        <span class="latin-code">${item.badge}</span>
+        <h3 style="margin: var(--space-xs) 0 var(--space-xs); font-size: 1.4rem;">${item.title}</h3>
+        <p class="note" style="margin-bottom: var(--space-md);">${item.role}</p>
+        <p>${item.body}</p>
+        <div style="border-top: var(--rule-linen); padding-top: var(--space-sm); margin-top: var(--space-md);">
+          <span class="latin-code" style="color: var(--tertiary);">ΣΥΝΔΕΣΗ ΜΕ ΤΗΝ ΤΡΙΑΔΑ</span>
+          <p style="margin-top: var(--space-xs); font-size: 0.95rem;">${item.link}</p>
+        </div>
+      `;
+    }
+
+    function selectCompass(dirKey) {
+      const info = COMPASS_DATA[dirKey];
+      if (!info) return;
+
+      const buttons = document.querySelectorAll('[data-dir]');
+      buttons.forEach(function (btn) {
+        const match = btn.getAttribute('data-dir') === dirKey;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+
+      const panel = document.getElementById('compass-detail-panel');
+      if (!panel) return;
+      panel.innerHTML = `
+        <span class="latin-code" style="color: var(--tertiary);">${info.label}</span>
+        <h4 style="margin: var(--space-xs) 0 var(--space-xs); font-size: 1.15rem;">${info.title}</h4>
+        <p style="font-size: 0.95rem;">${info.desc}</p>
+      `;
+    }
+
+    function setGlossaryCategory(cat) {
+      activeGlossaryCat = cat;
+      const buttons = document.querySelectorAll('[data-cat]');
+      buttons.forEach(function (btn) {
+        const match = btn.getAttribute('data-cat') === cat;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+      renderGlossary();
+    }
+
+    function filterGlossary() {
+      renderGlossary();
+    }
+
+    function resetGlossaryFilters() {
+      const input = document.getElementById('glossary-search');
+      if (input) input.value = '';
+      setGlossaryCategory('all');
+    }
+
+    function normalizeGreek(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function renderGlossary() {
+      const grid = document.getElementById('glossary-grid');
+      const countEl = document.getElementById('glossary-count');
+      const resetBtn = document.getElementById('glossary-reset-btn');
+      const input = document.getElementById('glossary-search');
+      if (!grid || !countEl) return;
+
+      const query = input ? normalizeGreek(input.value.trim()) : '';
+
+      const matches = GLOSSARY.filter(function (entry) {
+        const catOk = activeGlossaryCat === 'all' || entry.category === activeGlossaryCat;
+        if (!catOk) return false;
+        if (!query) return true;
+        const haystack = normalizeGreek(`${entry.term} ${entry.root} ${entry.def} ${entry.catLabel}`);
+        return haystack.indexOf(query) !== -1;
+      });
+
+      countEl.textContent = `ΕΜΦΑΝΙΣΗ ${matches.length} ΑΠΟ ${GLOSSARY.length} ΟΡΟΥΣ`;
+      if (resetBtn) {
+        resetBtn.style.display = (query !== '' || activeGlossaryCat !== 'all') ? 'inline-flex' : 'none';
+      }
+
+      if (matches.length === 0) {
+        grid.innerHTML = `
+          <div class="glossary-empty" style="grid-column: 1 / -1;">
+            <h3 style="margin-bottom: var(--space-xs);">Δεν βρέθηκαν όροι που να ταιριάζουν</h3>
+            <p style="margin-bottom: var(--space-md);">Δοκιμάστε διαφορετική λέξη-κλειδί (π.χ. «τόπος», «AI°», «συντακτικό») ή επαναφέρετε τα φίλτρα κατηγορίας.</p>
+            <button type="button" class="kiln-btn" onclick="resetGlossaryFilters()">Εμφάνιση όλων των όρων</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = matches.map(function (entry, idx) {
+        const num = String(idx + 1).padStart(2, '0');
+        const accentClass = entry.category === 'practice'
+          ? 'washi-card-moss'
+          : (entry.category === 'intelligence' ? 'washi-card-cinnabar' : '');
+        return `
+          <article class="washi-card ${accentClass} card-wrapper">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+              <span class="latin-code">${num} · ${entry.catLabel}</span>
+              <span class="kiln-tag">${entry.year}</span>
+            </div>
+            <h3 style="font-size: 1.2rem; font-weight: 600; margin-bottom: var(--space-xs);">${entry.term}</h3>
+            <span class="etymology-root">${entry.root}</span>
+            <p style="font-size: 0.94rem; margin-top: var(--space-xs);">${entry.def}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function initRevealObserver() {
+      const targets = document.querySelectorAll('.reveal-ready');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function (el) { el.classList.add('reveal-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      targets.forEach(function (el) { obs.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      selectEra('2010');
+      selectTriad('topos');
+      selectCompass('south');
+      renderGlossary();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>
